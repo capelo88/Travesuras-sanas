@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true" class="fondo">
+  <!-- Franja superior con flecha de regreso -->
+  <div class="franja-gruesa-superior">
+    <ion-icon name="arrow-back" class="back-icon" (click)="regresar()"></ion-icon>
+    <h1 class="titulo">Agregar Mascota</h1>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="contenedor">
+    <!-- Cuadro de foto -->
+    <div class="foto-container">
+      <label class="foto-cuadro">
+        <img *ngIf="foto" [src]="foto" alt="Foto de la mascota">
+        <span *ngIf="!foto">Sin foto</span>
+      </label>
+
+      <!-- Botón para subir foto -->
+      <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" hidden>
+      <ion-button expand="block" color="primary" (click)="fileInput.click()">Examinar</ion-button>
+    </div>
+
+    <!-- Campos de texto -->
+    <ion-item>
+      <ion-label position="stacked">Nombre</ion-label>
+      <ion-input [(ngModel)]="nombre" (ionChange)="detectarCambio()" placeholder="Ej. Luna"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Especie</ion-label>
+      <ion-input [(ngModel)]="especie" (ionChange)="detectarCambio()" placeholder="Ej. Perro"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Raza</ion-label>
+      <ion-input [(ngModel)]="raza" (ionChange)="detectarCambio()" placeholder="Ej. Labrador"></ion-input>
+    </ion-item>
+
+    <!-- Fecha de nacimiento simplificada -->
+ <ion-item>
+  <ion-label position="stacked">Fecha de Nacimiento</ion-label>
+  <ion-input
+    type="date"
+    [(ngModel)]="fechaNacimiento"
+    (ionChange)="detectarCambio()">
+  </ion-input>
+</ion-item>
+
+
+
+
+    <!-- Botón Guardar -->
+    <div class="button-container">
+      <ion-button expand="block" color="primary" (click)="guardar()">Guardar</ion-button>
+    </div>
+  </div>
+
+  <!-- Franja inferior con iconos -->
+  <div class="franja-gruesa-inferior">
+    <div class="footer-icons">
+      <ion-icon name="call" class="footer-icon" (click)="irAContactanos()" title="Contactanos"></ion-icon>
+      <ion-icon name="help-circle" class="footer-icon" (click)="irAContactanos()" title="Ayuda"></ion-icon>
+    </div>
+  </div>
+</ion-content>

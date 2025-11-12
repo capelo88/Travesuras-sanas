@@ -1,0 +1,55 @@
+<ion-content class="fondo">
+
+  <!-- Franja superior -->
+  <div class="franja-gruesa-superior">
+    <ion-icon name="arrow-back" class="back-icon" (click)="regresar()"></ion-icon>
+    <h1 class="titulo">Editar Mascota</h1>
+  </div>
+
+  <!-- Formulario -->
+  <div class="contenedor">
+    <div class="foto-container">
+      <div class="foto-cuadro" (click)="fileInput.click()">
+        <img *ngIf="foto" [src]="foto" alt="Foto de la mascota" />
+        <span *ngIf="!foto">Seleccionar foto</span>
+      </div>
+      <input type="file" accept="image/*" hidden #fileInput (change)="onFileSelected($event)" />
+    </div>
+
+    <div class="formulario">
+  <div class="campo">
+    <label><strong>Nombre:</strong></label>
+    <ion-input [(ngModel)]="nombre"></ion-input>
+  </div>
+
+  <div class="campo">
+    <label><strong>Especie:</strong></label>
+    <ion-input [(ngModel)]="especie"></ion-input>
+  </div>
+
+  <div class="campo">
+    <label><strong>Raza:</strong></label>
+    <ion-input [(ngModel)]="raza"></ion-input>
+  </div>
+
+  <div class="campo">
+    <label><strong>Fecha de nacimiento:</strong></label>
+    <ion-input type="date" [(ngModel)]="fechaNacimiento"></ion-input>
+  </div>
+</div>
+
+
+    <div class="button-container">
+      <ion-button expand="block" color="primary" (click)="guardarCambios()">Guardar Cambios</ion-button>
+    </div>
+  </div>
+
+  <!-- Franja inferior -->
+  <div class="franja-gruesa-inferior">
+    <div class="footer-icons">
+      <ion-icon name="help-circle-outline" class="footer-icon" (click)="irContacto()" title="Ayuda"></ion-icon>
+      <ion-icon name="call-outline" class="footer-icon" (click)="irContacto()" title="Contacto"></ion-icon>
+    </div>
+  </div>
+
+</ion-content>

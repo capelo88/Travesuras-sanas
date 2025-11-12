@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="fondo">
+
+ <!-- Franja superior con flecha de regreso -->
+<div class="franja-gruesa-superior">
+  <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="regresar()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Contactanos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+  <!-- Contenido principal -->
+  <div class="contenedor">
+
+    
+
+    <p class="info nota">Escribenos por cualquier medio y despeja tus dudas.</p>
+    <p class="info nota">Horario de atención: </p>
+     <p class="info nota">lunes a viernes de 08:00 AM a 04:00 PM</p>
+
+    <!-- Correo -->
+    <div class="contacto">
+      <ion-icon name="mail" class="icono"></ion-icon>
+      <span>travesurassanas@gmail.com</span>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="contacto">
+      <ion-icon name="call" class="icono"></ion-icon>
+      <span>3209646532</span>
+    </div>
+
+  </div>
+
+<!-- Franja inferior con icono de inicio -->
+<div class="franja-gruesa-inferior">
+  <div class="iconos-inferiores">
+    <!-- Casita para ir a Menu -->
+    <ion-icon class="casita" name="home" (click)="irAMenu()"></ion-icon>
+  </div>
+</div>

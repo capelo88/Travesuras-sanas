@@ -1,0 +1,114 @@
+/* Fondo y contenedor principal */
+.fondo {
+  --background: none;
+}
+
+.franja-gruesa-superior,
+.franja-gruesa-inferior {
+  width: 100%;
+  height: 2cm;
+  background-color: #3880ff;
+  position: fixed;
+  z-index: 9999;
+}
+
+.franja-gruesa-superior {
+  top: 0;
+  left: 0;
+}
+
+.franja-gruesa-inferior {
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end; /* cambio aquí */
+  align-items: center;
+  padding-left: 30px; /* margen desde el borde izquierdo */
+  z-index: 9999;
+}
+
+
+/* Foto de la mascota */
+.pet-photo {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  border-radius: 8px;
+  
+}
+
+.pet-photo img {
+  width: 140px;
+  height: 140px;
+  border-radius: 0%;
+  border: 3px solid var(--ion-color-primary);
+  object-fit: cover;
+}
+
+/* Tarjeta de mascota */
+.pet-card {
+  margin-top: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  background: #ffffff;
+}
+
+/* Información de la mascota */
+.pet-info p {
+  margin: 6px 0;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Acciones editar/eliminar */
+.pet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.edit-icon, .delete-icon {
+  font-size: 24px;
+  transition: transform 0.2s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.edit-icon:hover {
+  color: var(--ion-color-success);
+  transform: scale(1.2);
+}
+
+.delete-icon:hover {
+  color: var(--ion-color-danger);
+  transform: scale(1.2);
+}
+
+/* Botón agregar */
+.button-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* Iconos de la barra inferior */
+.footer-icons {
+  display: flex;
+  color: #000;
+  justify-content: flex-end; /* cambiado a la derecha */
+  gap: 25px;
+  padding-right: 40px;
+  
+}
+
+.footer-icon {
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.3s ease;
+ }
+
+.footer-icon:hover {
+  color: #020101;
+  transform: scale(1.2);
+}
+

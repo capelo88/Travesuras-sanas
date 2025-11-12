@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true" class="fondo">
+
+  <!-- Franja azul superior -->
+  <div class="franja-gruesa-superior"></div>
+
+  <!-- Contenido principal -->
+  <div class="contenedor">
+
+    <h1 class="titulo">📋 Menú Principal</h1>
+
+    <!-- Imagen central -->
+    <div class="menu-item-centro">
+      <img src="assets/img/info_mascota.png" alt="Información Mascota" (click)="irAInformacionMascota()">
+      <p (click)="irAInformacionMascota()">Información de Mascota</p>
+    </div>
+
+    <!-- Fila 1 -->
+    <div class="fila">
+      <div class="menu-item">
+        <img src="assets/img/vacunacion.png" alt="Vacunación" (click)="irAVacunacion()">
+        <p (click)="irAVacunacion()">Vacunación</p>
+      </div>
+      <div class="menu-item">
+        <img src="assets/img/desparasitacion.png" alt="Desparasitación" (click)="irADesparasitacion()">
+        <p (click)="irADesparasitacion()">Desparasitación</p>
+      </div>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="fila">
+      <div class="menu-item">
+        <img src="assets/img/antipulgas.png" alt="Antipulgas" (click)="irAAntipulgas()">
+        <p (click)="irAAntipulgas()">Antipulgas</p>
+      </div>
+      <div class="menu-item">
+        <img src="assets/img/citas_veterinarias.png" alt="Citas Veterinarias" (click)="irACitasVeterinarias()">
+        <p (click)="irACitasVeterinarias()">Citas Veterinarias</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Franja inferior con iconos -->
+  <div class="franja-gruesa-inferior">
+    <div class="iconos-inferiores">
+      <ion-icon class="btn-icon grande" name="help-circle" (click)="irAContactanos()"></ion-icon>
+      <ion-icon class="btn-icon grande" name="call" (click)="irAContactanos()"></ion-icon>
+    </div>
+  </div>
+
+</ion-content>

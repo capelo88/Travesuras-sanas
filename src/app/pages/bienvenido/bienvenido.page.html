@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true" class="fondo">
+  <!-- Franja superior -->
+  <div class="franja-gruesa" aria-hidden="true"></div>
+
+  <!-- Contenedor principal -->
+  <div class="contenedor">
+    <h1 (click)="irAlMenu()">🐾 Bienvenido a <br> <span>Travesuras Sanas</span></h1>
+    <img src="assets/img/Bienvenido1.png" alt="huellitas" class="huellas">
+  </div>
+
+  <!-- Franja inferior con íconos -->
+  <div class="franja-gruesa-inferior">
+    <div class="iconos-inferiores">
+      <!-- Signo de pregunta -->
+      <ion-icon class="btn-icon grande" name="help-circle" (click)="irAContactanos()"></ion-icon>
+
+      <!-- Teléfono -->
+      <ion-icon class="btn-icon grande" name="call" (click)="irAContactanos()"></ion-icon>
+    </div>
+  </div>
+</ion-content>

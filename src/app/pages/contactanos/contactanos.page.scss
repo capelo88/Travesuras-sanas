@@ -1,0 +1,83 @@
+.fondo {
+  --background: none;
+}
+
+/* Franjas superior e inferior */
+.franja-gruesa-superior,
+.franja-gruesa-inferior {
+  width: 100%;
+  height: 2cm;
+  background-color: #3880ff;
+  position: fixed;
+  z-index: 9999;
+}
+
+.franja-gruesa-superior {
+  top: 0;
+  left: 0;
+}
+
+.franja-gruesa-inferior {
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end; /* casita al lado derecho */
+  align-items: center;
+  padding-right: 20px;
+}
+
+/* Contenedor principal */
+.contenedor {
+  margin-top: 140px; /* más espacio desde la franja superior */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 25px; /* más espacio vertical entre elementos */
+}
+
+/* Títulos e información */
+.titulo {
+  font-size: 2rem;
+  color: black;
+  text-shadow: 2px 2px 5px #000;
+}
+
+.info {
+  font-size: 1rem;
+  color: black;
+}
+
+.nota {
+  font-style: italic; /* pone la nota en cursiva */
+  font-size: 1rem;
+  color: black;
+  margin-top: 10px;
+}
+
+/* Iconos de contacto (correo y teléfono) */
+.contacto {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* más espacio entre ícono y texto */
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.icono {
+  font-size: 50px; /* íconos un poco más grandes */
+  color: #3880ff;
+}
+
+/* Casita para ir a Menu */
+.casita {
+  font-size: 25px;   /* tamaño un poco más pequeño */
+  color: rgb(0, 0, 0);      /* color blanco */
+  cursor: pointer;   /* cambia el cursor al pasar sobre ella */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.casita:hover {
+  transform: scale(1.2); /* efecto de agrandarse al pasar */
+  color: #000000;        /* cambio de color opcional */
+}

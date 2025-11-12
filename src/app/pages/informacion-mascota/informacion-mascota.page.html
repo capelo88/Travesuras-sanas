@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- Flecha de retroceso -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Información de la Mascota</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+
+  <!-- Lista de mascotas -->
+  <ion-content class="fondo">
+  <div *ngFor="let mascota of mascotas; let i = index" class="pet-card">
+    <div class="pet-info">
+      <div class="pet-photo">
+        <img [src]="mascota.foto || 'assets/foto-default.png'" alt="Foto de {{mascota.nombre}}">
+      </div>
+      <p><strong>Nombre:</strong> {{ mascota.nombre }}</p>
+      <p><strong>Especie:</strong> {{ mascota.especie }}</p>
+      <p><strong>Raza:</strong> {{ mascota.raza }}</p>
+      <p><strong>Fecha de nacimiento:</strong> {{ mascota.fechaNacimiento }}</p>
+    </div>
+
+    <div class="pet-actions">
+      <ion-icon name="create-outline" class="edit-icon" (click)="editarMascota(i)"></ion-icon>
+      <ion-icon name="trash-outline" class="delete-icon" (click)="confirmarEliminar(i)"></ion-icon>
+    </div>
+  </div>
+
+
+
+  <!-- ➕ Botón para agregar mascota -->
+  <div class="button-container">
+    <ion-button expand="block" color="primary" (click)="agregarMascota()">
+  Agregar Mascota
+</ion-button>
+
+  </div>
+
+</ion-content>
+
+<!-- Franja inferior con iconos -->
+<ion-footer>
+  <ion-toolbar color="primary">
+    <div class="footer-icons">
+     <ion-icon name="help-circle-sharp" class="footer-icon" (click)="irAContactanos()" title="Ayuda"></ion-icon>
+     <ion-icon name="call-sharp" class="footer-icon" (click)="irAContactanos()" title="Contactanos"></ion-icon>
+    </div>
+  </ion-toolbar>
+</ion-footer>
