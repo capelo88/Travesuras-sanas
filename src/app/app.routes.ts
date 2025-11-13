@@ -38,5 +38,12 @@ export const routes: Routes = [
   {
     path: 'editar-mascota',
     loadComponent: () => import('./pages/editar-mascota/editar-mascota.page').then( m => m.EditarMascotaPage)
+  },
+ 
+   {
+    path: 'historial-veterinario/:index',
+    loadComponent: () =>
+      import('./pages/historial-veterinario/historial-veterinario.page').then(m => m.HistorialVeterinarioPage)
   }
+  
 ];

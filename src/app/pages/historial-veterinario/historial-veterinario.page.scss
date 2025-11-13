@@ -1,0 +1,142 @@
+/* Fondo básico (igual estilo que otras páginas) */
+.fondo {
+  --background: none;
+}
+
+/* Franjas azules */
+.franja-gruesa-superior,
+.franja-gruesa-inferior {
+  width: 100%;
+  background-color: #3880ff;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+}
+
+.franja-gruesa-superior {
+  top: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+}
+
+.franja-gruesa-inferior {
+  bottom: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+}
+
+/* Titulo y flecha */
+.back-icon {
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.titulo {
+  color: #fff;
+  font-size: 1.4rem;
+  text-align: center;
+  flex: 1;
+}
+
+/* contenedor principal */
+.contenedor {
+  margin-top: 90px;
+  margin-bottom: 80px;
+  padding: 14px;
+}
+
+/* info mascota */
+.info-mascota {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.info-mascota .foto-cuadro img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.info-mascota .datos-mascota h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.info-mascota .datos-mascota p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Accordion header styling */
+.accordion-header {
+  background: #f7f9ff;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+/* content */
+.accordion-content {
+  padding: 8px 12px 18px 12px;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* list items */
+ion-item {
+  --inner-padding-end: 8px;
+  --inner-padding-start: 8px;
+}
+
+/* botones acciones */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.agregar-btn {
+  margin-top: 8px;
+}
+
+/* sin registro */
+.sin-registro {
+  text-align: center;
+  color: #999;
+  padding: 8px;
+  font-style: italic;
+}
+
+/* footer icons */
+.footer-icons {
+  display: flex;
+  gap: 20px;
+}
+.footer-icon {
+  font-size: 24px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.footer-icon:hover {
+  transform: scale(1.08);
+  opacity: 0.95;
+}
+
+/* formulario inline */
+.form-inline ion-item {
+  margin-bottom: 6px;
+}

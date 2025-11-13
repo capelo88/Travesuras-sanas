@@ -25,9 +25,20 @@
     </div>
 
     <div class="pet-actions">
-      <ion-icon name="create-outline" class="edit-icon" (click)="editarMascota(i)"></ion-icon>
-      <ion-icon name="trash-outline" class="delete-icon" (click)="confirmarEliminar(i)"></ion-icon>
-    </div>
+
+  <!-- Botón Historia (nuevo) -->
+  <ion-button size="small" fill="outline" (click)="verHistorial(i)">
+    Historia
+  </ion-button>
+
+  <!-- Icono Editar -->
+  <ion-icon name="create-outline" class="edit-icon" (click)="editarMascota(i)"></ion-icon>
+
+  <!-- Icono Eliminar -->
+  <ion-icon name="trash-outline" class="delete-icon" (click)="confirmarEliminar(i)"></ion-icon>
+
+</div>
+
   </div>
 
 

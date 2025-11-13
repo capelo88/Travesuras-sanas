@@ -1,0 +1,265 @@
+<ion-content class="fondo">
+
+  <!-- Franja superior con flecha -->
+  <div class="franja-gruesa-superior">
+    <ion-icon name="arrow-back" class="back-icon" (click)="regresar()"></ion-icon>
+    <h1 class="titulo">Historial Veterinario</h1>
+  </div>
+
+  <div class="contenedor">
+    <!-- Información básica de la mascota -->
+    <div class="info-mascota">
+      <div class="foto-cuadro" *ngIf="mascota?.foto">
+        <img [src]="mascota.foto" alt="foto">
+      </div>
+      <div class="datos-mascota">
+        <h2>{{ mascota?.nombre }}</h2>
+        <p *ngIf="mascota?.especie">{{ mascota.especie }} • {{ mascota?.raza }}</p>
+      </div>
+    </div>
+
+    <!-- ACORDEONES (ION-ACCORDION) -->
+    <ion-accordion-group>
+
+      <!-- VACUNACIÓN -->
+      <ion-accordion value="vacunacion">
+        <ion-item slot="header" class="accordion-header">
+          <ion-label>Vacunación</ion-label>
+        </ion-item>
+
+        <div class="accordion-content" slot="content">
+          <ion-list *ngIf="getArrayByTipo('vacunacion').length > 0">
+            <ion-item *ngFor="let reg of getArrayByTipo('vacunacion'); let i = index">
+              <ion-label>
+                <h3><strong>Tipo:</strong> {{ reg.tipoVacuna }}</h3>
+                <p><strong>Dosis:</strong> {{ reg.dosis || '-' }} — <strong>Fecha:</strong> {{ reg.fecha }}</p>
+                <p *ngIf="reg.notas"><strong>Notas:</strong> {{ reg.notas }}</p>
+              </ion-label>
+              <ion-buttons slot="end">
+                <ion-button fill="clear" color="warning" (click)="editar('vacunacion', i)">
+                  <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" color="danger" (click)="eliminar('vacunacion', i)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+
+          <div *ngIf="getArrayByTipo('vacunacion').length === 0" class="sin-registro">No hay registros de vacunación.</div>
+
+          <!-- formulario inline -->
+          <div *ngIf="showAdd.vacunacion" class="form-inline">
+            <ion-item>
+              <ion-label position="stacked">Tipo de vacuna</ion-label>
+              <ion-input [(ngModel)]="modeloVacunacion.tipoVacuna" placeholder="Ej. Rabia"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Dosis</ion-label>
+              <ion-input [(ngModel)]="modeloVacunacion.dosis" placeholder="Ej. 1 ml"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Fecha de aplicación</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloVacunacion.fecha"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Notas (opcional)</ion-label>
+              <ion-textarea maxlength="200" [(ngModel)]="modeloVacunacion.notas" placeholder="Notas..."></ion-textarea>
+            </ion-item>
+
+            <div class="actions">
+              <ion-button (click)="guardarVacunacion(editarIndex.vacunacion !== null)" expand="block">Guardar</ion-button>
+              <ion-button color="medium" (click)="cancelar('vacunacion')" expand="block">Cancelar</ion-button>
+            </div>
+          </div>
+
+          <div *ngIf="!showAdd.vacunacion" class="agregar-btn">
+            <ion-button expand="block" (click)="agregarNuevo('vacunacion')">Agregar vacunación</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+
+      <!-- DESPARASITACIÓN -->
+      <ion-accordion value="desparasitacion">
+        <ion-item slot="header" class="accordion-header">
+          <ion-label>Desparasitacion</ion-label>
+        </ion-item>
+
+        <div class="accordion-content" slot="content">
+          <ion-list *ngIf="getArrayByTipo('desparasitacion').length > 0">
+            <ion-item *ngFor="let reg of getArrayByTipo('desparasitacion'); let i = index">
+              <ion-label>
+                <h3><strong>Medicamento:</strong> {{ reg.nombreMedicamento }}</h3>
+                <p><strong>Aplicación:</strong> {{ reg.fecha }} — <strong>Próx:</strong> {{ reg.fechaProxima || '-' }}</p>
+                <p *ngIf="reg.notas"><strong>Notas:</strong> {{ reg.notas }}</p>
+              </ion-label>
+              <ion-buttons slot="end">
+                <ion-button fill="clear" color="warning" (click)="editar('desparasitacion', i)">
+                  <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" color="danger" (click)="eliminar('desparasitacion', i)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+
+          <div *ngIf="getArrayByTipo('desparasitacion').length === 0" class="sin-registro">No hay registros de desparasitacion.</div>
+
+          <div *ngIf="showAdd.desparasitacion" class="form-inline">
+            <ion-item>
+              <ion-label position="stacked">Medicamento</ion-label>
+              <ion-input [(ngModel)]="modeloDesparasitacion.nombreMedicamento" placeholder="Ej. Praziquantel"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Fecha de aplicación</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloDesparasitacion.fecha"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Fecha próxima aplicación (opcional)</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloDesparasitacion.fechaProxima"></ion-input>
+            </ion-item>
+
+            <div class="actions">
+              <ion-button (click)="guardarDesparasitacion(editarIndex.desparasitacion !== null)" expand="block">Guardar</ion-button>
+              <ion-button color="medium" (click)="cancelar('desparasitacion')" expand="block">Cancelar</ion-button>
+            </div>
+          </div>
+
+          <div *ngIf="!showAdd.desparasitacion" class="agregar-btn">
+            <ion-button expand="block" (click)="agregarNuevo('desparasitacion')">Agregar desparasitacion</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+
+      <!-- ANTIPULGAS -->
+      <ion-accordion value="antipulgas">
+        <ion-item slot="header" class="accordion-header">
+          <ion-label>Antipulgas</ion-label>
+        </ion-item>
+
+        <div class="accordion-content" slot="content">
+          <ion-list *ngIf="getArrayByTipo('antipulgas').length > 0">
+            <ion-item *ngFor="let reg of getArrayByTipo('antipulgas'); let i = index">
+              <ion-label>
+                <h3><strong>Medicamento:</strong> {{ reg.nombreMedicamento }}</h3>
+                <p><strong>Aplicación:</strong> {{ reg.fecha }} — <strong>Próx:</strong> {{ reg.fechaProxima || '-' }}</p>
+                <p *ngIf="reg.notas"><strong>Notas:</strong> {{ reg.notas }}</p>
+              </ion-label>
+              <ion-buttons slot="end">
+                <ion-button fill="clear" color="warning" (click)="editar('antipulgas', i)">
+                  <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" color="danger" (click)="eliminar('antipulgas', i)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+
+          <div *ngIf="getArrayByTipo('antipulgas').length === 0" class="sin-registro">No hay registros de antipulgas.</div>
+
+          <div *ngIf="showAdd.antipulgas" class="form-inline">
+            <ion-item>
+              <ion-label position="stacked">Nombre medicamento</ion-label>
+              <ion-input [(ngModel)]="modeloAntipulgas.nombreMedicamento" placeholder="Ej. Frontline"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Fecha de aplicación</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloAntipulgas.fecha"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Fecha próxima aplicación (opcional)</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloAntipulgas.fechaProxima"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Notas (opcional)</ion-label>
+              <ion-textarea maxlength="200" [(ngModel)]="modeloAntipulgas.notas" placeholder="Notas..."></ion-textarea>
+            </ion-item>
+
+            <div class="actions">
+              <ion-button (click)="guardarAntipulgas(editarIndex.antipulgas !== null)" expand="block">Guardar</ion-button>
+              <ion-button color="medium" (click)="cancelar('antipulgas')" expand="block">Cancelar</ion-button>
+            </div>
+          </div>
+
+          <div *ngIf="!showAdd.antipulgas" class="agregar-btn">
+            <ion-button expand="block" (click)="agregarNuevo('antipulgas')">Agregar antipulgas</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+
+      <!-- CITAS VETERINARIAS -->
+      <ion-accordion value="citas">
+        <ion-item slot="header" class="accordion-header">
+          <ion-label>Citas Veterinarias</ion-label>
+        </ion-item>
+
+        <div class="accordion-content" slot="content">
+          <ion-list *ngIf="getArrayByTipo('citas').length > 0">
+            <ion-item *ngFor="let reg of getArrayByTipo('citas'); let i = index">
+              <ion-label>
+                <h3><strong>Veterinaria:</strong> {{ reg.veterinaria }}</h3>
+                <p><strong>Fecha:</strong> {{ reg.fecha }} — <strong>Hora:</strong> {{ reg.hora }}</p>
+                <p *ngIf="reg.direccion"><strong>Dirección:</strong> {{ reg.direccion }}</p>
+                <p *ngIf="reg.notas"><strong>Notas:</strong> {{ reg.notas }}</p>
+              </ion-label>
+              <ion-buttons slot="end">
+                <ion-button fill="clear" color="warning" (click)="editar('citas', i)">
+                  <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" color="danger" (click)="eliminar('citas', i)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+          </ion-list>
+
+          <div *ngIf="getArrayByTipo('citas').length === 0" class="sin-registro">No hay citas registradas.</div>
+
+          <div *ngIf="showAdd.citas" class="form-inline">
+            <ion-item>
+              <ion-label position="stacked">Fecha de cita</ion-label>
+              <ion-input type="date" [(ngModel)]="modeloCita.fecha"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Hora</ion-label>
+              <ion-input type="time" [(ngModel)]="modeloCita.hora"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Nombre veterinaria</ion-label>
+              <ion-input [(ngModel)]="modeloCita.veterinaria" placeholder="Ej. Vet Salud"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Dirección (opcional)</ion-label>
+              <ion-input [(ngModel)]="modeloCita.direccion"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Notas (opcional)</ion-label>
+              <ion-textarea maxlength="200" [(ngModel)]="modeloCita.notas"></ion-textarea>
+            </ion-item>
+
+            <div class="actions">
+              <ion-button (click)="guardarCita(editarIndex.citas !== null)" expand="block">Guardar</ion-button>
+              <ion-button color="medium" (click)="cancelar('citas')" expand="block">Cancelar</ion-button>
+            </div>
+          </div>
+
+          <div *ngIf="!showAdd.citas" class="agregar-btn">
+            <ion-button expand="block" (click)="agregarNuevo('citas')">Agregar cita</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+
+    </ion-accordion-group>
+
+  </div>
+
+  <!-- Franja inferior con iconos -->
+  <div class="franja-gruesa-inferior">
+    <div class="footer-icons">
+      <ion-icon name="help-circle-outline" class="footer-icon" (click)="irContacto()" title="Ayuda"></ion-icon>
+      <ion-icon name="call-outline" class="footer-icon" (click)="irContacto()" title="Contacto"></ion-icon>
+    </div>
+  </div>
+</ion-content>

@@ -34,6 +34,10 @@ export class InformacionMascotaPage {
   this.router.navigate(['/editar-mascota', { index }]);
 }
 
+ /* ⭐ NUEVO ⭐ */
+  verHistorial(index: number) {
+    this.router.navigate(['/historial-veterinario', index]);
+  }
   agregarMascota() { this.router.navigate(['/agregar-mascota']); }
   irAContactanos() { this.router.navigate(['/contactanos']); }
 }
